@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Landing Page Pricing Proposal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one reading column. Three tier cards up top, comparison table under them, then evidence. Each section ends in a synced note box. */
+:root{
+  --bg:#f6f8f9; --card:#ffffff; --fg:#13212b; --muted:#566773; --line:#d9e0e4;
+  --accent:#0b6b6b; --accent-soft:#e2f1f0; --ours:#b45a09; --ours-soft:#fbeedd; --ok:#1c7a45;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f171c; --card:#172229; --fg:#e7eef1; --muted:#9db0ba; --line:#2a3a43;
+  --accent:#58c9c4; --accent-soft:#143535; --ours:#f0a85a; --ours-soft:#3a2a15; --ok:#6fd09a; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f171c; --card:#172229; --fg:#e7eef1; --muted:#9db0ba; --line:#2a3a43;
+  --accent:#58c9c4; --accent-soft:#143535; --ours:#f0a85a; --ours-soft:#3a2a15; --ok:#6fd09a; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 60px}
+.wrap{max-width:1020px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:30px} h2{font-size:21px} h3{font-size:16px}
+p{margin:0} .lead{color:var(--muted);max-width:68ch}
+section{display:flex;flex-direction:column;gap:14px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tier.top{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.price{font-family:var(--display);font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.tier ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.tag{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.adds{font-weight:600;color:var(--accent)}
+.ex{font-size:13px;color:var(--muted)} a{color:var(--accent)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+tr.ours td{background:var(--ours-soft);font-weight:600} tr.ours td:first-child{color:var(--ours)}
+.no{color:var(--muted)} .yes{color:var(--ok);font-weight:600}
+.cmp td:first-child{font-weight:600;min-width:130px} .cmp td{min-width:170px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{font:inherit;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;text-align:left}
+.pick button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.pick button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{display:flex;flex-direction:column;gap:6px}
+.note label{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+textarea{font:inherit;width:100%;box-sizing:border-box;min-height:64px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);resize:vertical}
+.status{font-size:12px;color:var(--muted);min-height:1em}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.box ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.lvl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lvl .box{min-width:0} .lvl li{overflow-wrap:anywhere}
+.mine{color:var(--ours);font-weight:600}
+@media (max-width:760px){ .tiers,.lvl{grid-template-columns:1fr} h1{font-size:25px} }
+
+.cmt{display:flex;flex-direction:column;gap:10px;border-top:1px dashed var(--line);padding-top:14px}
+.cmt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cmt-item{background:var(--accent-soft);border-radius:8px;padding:10px 12px}
+.cmt-meta{display:flex;gap:10px;align-items:baseline;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.cmt-meta b{color:var(--fg);font-size:13px}
+.cmt-text{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
+.cmt-del{margin-left:auto;font:inherit;font-size:12px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+.cmt-toggle,.cmt-send{font:inherit;font-weight:600;padding:9px 14px;border-radius:8px;cursor:pointer;align-self:flex-start}
+.cmt-toggle{border:1px solid var(--accent);background:var(--card);color:var(--accent)}
+.cmt-send{border:1px solid var(--accent);background:var(--accent);color:var(--bg)}
+.cmt-send:disabled{opacity:.6}
+.cmt-count{display:inline-block;min-width:18px;text-align:center;background:var(--accent);color:var(--bg);border-radius:9px;font-size:12px;padding:0 5px;margin-left:4px}
+.cmt-form{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.cmt-form[hidden]{display:none}
+.cmt-row{display:flex;flex-direction:column;gap:4px}
+.cmt-row label{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cmt-row input{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);max-width:320px}
+.cmt-hp{position:absolute;left:-9999px}
+.cmt-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cmt-msg{font-size:13px;color:var(--muted)} .cmt-msg.err{color:#b3261e}
+.cmt-toggle:focus-visible,.cmt-send:focus-visible,.cmt-row input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%} body{margin:0}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:10px">
+  <span class="tag">Draft for Nate's review · from Gia · 28 Nov 2026</span>
+  <h1>Draft: landing page pricing for our clients</h1>
+  <p class="lead">This is a proposal for three landing page packages we could offer every client. Nothing has gone to a client yet.</p>
+  <p class="lead">The prices are set against 24 companies with a public landing page price and 23 live dental pages. Each step up adds four things a dentist can see on the page.</p>
+  <p class="lead">Every section ends with a "Leave a comment" button. Comments are shared, so everyone with this link sees them.</p>
+</header>
+
+
+
+<section id="s-tiers">
+  <h2>The three packages</h2>
+  <div class="tiers">
+    <div class="tier">
+      <span class="tag">Essential</span><div class="price">$750</div>
+      <p>Our proven dental layout for one offer.</p>
+      <ul><li>Our layout in their colours, up to 6 sections</li><li>They send the text, we tidy it</li><li>Call button and short form</li><li>Forms and call taps counted in Google Ads</li></ul>
+      <p class="ex">Ready in about 1 week. Looks like: <a href="https://www.elitedentistryrsm.com/patient-specials/">Elite Dentistry specials page</a></p>
+    </div>
+    <div class="tier">
+      <span class="tag">Custom</span><div class="price">$1,450</div>
+      <p>Designed and written for the practice, with booking and every call counted.</p>
+      <p class="adds">Essential, plus 4 things:</p>
+      <ul><li>Design built around their brand, doctors and photos</li><li>We write the copy, with insurance, financing and FAQ</li><li>Online booking through the tool they already use</li><li>Tracked phone number with call recording</li></ul>
+      <p class="ex">Ready in about 2 weeks. Looks like: <a href="https://dcdentalspa.com/">DC Dental Spa</a>, <a href="https://www.dentalminds.com/">Dental Minds</a></p>
+    </div>
+    <div class="tier top">
+      <span class="tag">AD Signature</span><div class="price">$1,850</div>
+      <p>Custom, plus video, motion and check-ups at 1, 3 and 6 months.</p>
+      <p class="adds">Custom, plus 4 things:</p>
+      <ul><li>Hero video edited from their footage</li><li>Scroll animation and transitions</li><li>One interactive piece: before/after slider or a short quiz</li><li>Check-ups at 1, 3 and 6 months, at no extra cost: we review how visitors use the page and make the changes it points to (text, section order, form, buttons, one headline or offer test). Included while we manage the ads. A new design or new video is quoted separately.</li></ul>
+      <p class="ex">Ready in about 3 weeks. Looks like: <a href="https://giagia3334.github.io/luca-general-dentistry/">our Luca page</a>, <a href="https://book.mainlinedentalclub.com/">our Main Line page</a>, <a href="https://giagia3334.github.io/austin-lifetime-lp/">our Austin page</a></p>
+    </div>
+  </div>
+
+  <div class="scroll"><table class="cmp">
+    <tr><th>What the client sees</th><th>Essential $750</th><th>Custom $1,450</th><th>AD Signature $1,850</th></tr>
+    <tr><td>Design</td><td>Our layout, their colours</td><td class="yes">Designed for their brand</td><td>Same as Custom</td></tr>
+    <tr><td>Words</td><td>They send text, we tidy it</td><td class="yes">We write everything</td><td>Same as Custom</td></tr>
+    <tr><td>Booking</td><td>Call button and form</td><td class="yes">Adds online booking</td><td>Same as Custom</td></tr>
+    <tr><td>Call tracking</td><td>Form sends and call taps</td><td class="yes">Adds tracked number and recording</td><td>Same as Custom</td></tr>
+    <tr><td>Hero video</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes, from their footage</td></tr>
+    <tr><td>Motion</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+    <tr><td>Interactive piece</td><td class="no">No</td><td class="no">No</td><td class="yes">Slider or quiz</td></tr>
+    <tr><td>Check-ups at 1, 3 and 6 months, changes included</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+  </table></div>
+
+  <div class="box">
+    <h3>In every package, so nobody pays extra for basics</h3>
+    <ul><li>One service and one offer, no site menu, built for phones first with a fixed call button</li><li>Google rating and reviews, insurance line, map and hours, thank-you page</li><li>Leads sent to whatever the office already uses (front desk email, monday board, their scheduler)</li><li>Edits until they approve the page. No counted rounds.</li><li>Hosting and small changes to text, photos and offers while we run their ads</li></ul>
+  </div>
+
+  <div class="box">
+    <span class="tag">Separate small product</span>
+    <h3>Quick form page, $379</h3>
+    <p class="lead">For an office that wants to start ads fast and is not ready for a full page. It is not a fourth package. It is one screen with one job: collect the lead.</p>
+    <ul><li>One screen: logo, headline, offer, one photo, a short form, a call button and a thank-you page</li><li>The form runs through our HighLevel account</li><li>The office sends the text and the photo</li><li>No reviews, insurance line, map, doctor section or FAQ. Those start at Essential.</li><li>Only for offices that run ads with us</li></ul>
+  </div>
+</section>
+
+<section id="s-gap">
+  <h2>The $400 step to AD Signature</h2>
+  <p class="lead">Other price lists put the top tier 60% to 100% above the middle. Ours is 28% above. Clients will like that, but video, motion and three check-ups are roughly $900 to $1,900 of work at market rates or more, and $400 pays for about four hours. The three check-ups alone take an estimated 3 to 6 hours. So AD Signature at $1,850 needs written limits, or a higher price.</p>
+  <div class="box">
+    <h3>Limits that keep $1,850 safe</h3>
+    <ul><li>The practice supplies the footage. We edit one hero clip and do not shoot.</li><li>Motion comes from our own reusable set of scroll effects.</li><li>One interactive piece, not both.</li><li>Three check-ups, at 1, 3 and 6 months, while we manage the ads. Each one covers text, section order, form, buttons and one headline or offer test. A new design or new video is separate.</li></ul>
+    <p class="lead">Without those limits, $2,150 fits better. That makes two equal $700 steps.</p>
+  </div>
+</section>
+
+<section id="s-addons">
+  <h2>Add-ons</h2>
+  <div class="scroll"><table>
+    <tr><th>Add-on</th><th>Price</th><th>What it is</th><th>Market price it is set against</th></tr>
+    <tr><td>Lead follow-up, new setup</td><td class="num">$350 once</td><td>For offices with nowhere to keep leads: lead list, instant reply by text and email, reminders, missed-call text back</td><td>CRM integration $300 to $800</td></tr>
+    <tr><td>Lead follow-up, monthly</td><td class="num">$149/mo</td><td>Running the above. Needs one cost check first (see the last section)</td><td>CallRail $150, Weave from $199</td></tr>
+    <tr><td>Second version of the same page</td><td class="num">$400</td><td>Same layout, new headline, offer and hero, for A/B testing</td><td>$400 to $750</td></tr>
+    <tr><td>Second page, another service</td><td class="num">Half price</td><td>$375 / $725 / $925 on the same design</td><td>$200 to $600 per extra page</td></tr>
+    <tr><td>Video edit</td><td class="num">$350</td><td>One clip from their footage, on Essential or Custom</td><td>No published price found</td></tr>
+    <tr><td>Care plan</td><td class="num">$79/mo</td><td>Hosting and small edits, only if they stop running ads with us</td><td>$59 to $150</td></tr>
+  </table></div>
+  <p class="lead">Custom plus one video edit comes to $1,800, so AD Signature at $1,850 is plainly the better buy. That is on purpose.</p>
+</section>
+
+<section id="s-examples">
+  <h2>What each level looks like</h2>
+  <p class="lead">All of these loaded on 28 Nov 2026. Pages marked "ours" are the ones we built. Every outside example at the AD Signature level is a practice homepage. We found no stand-alone dental ad page with video and motion, which means our Luca, Main Line and Austin pages are rare.</p>
+  <div class="lvl" id="lvl"></div>
+</section>
+
+<section id="s-market">
+  <h2>What 24 companies charge</h2>
+  <p class="lead">Sorted by starting price. Each name opens the page the price came from. Our three packages and the quick form page are marked in the list. Most dental vendors hide their prices, so a published list with examples would already stand out.</p>
+  <div class="scroll"><table id="market"><tr><th>Company</th><th>Price</th><th>What you get</th></tr></table></div>
+</section>
+
+<section id="s-checks">
+  <h2>Not confirmed yet</h2>
+  <div class="box"><ul>
+    <li>The quick form page collects patient names and phone numbers in our HighLevel account, so it depends on the same HIPAA add-on. Its build time, 1 to 2 hours once a template exists, is an estimate.</li>
+    <li>GoHighLevel's HIPAA add-on is reported at $297 a month. If that is charged per practice, $149 a month for follow-up loses money. This needs a check in our own account.</li>
+    <li>The competitor prices were collected automatically. Each one needs opening by hand before we quote it to a client.</li>
+    <li>Wording about forms and tracking on a dental page should be checked by someone who knows HIPAA.</li>
+    <li>We do not have the reusable Essential layout yet. The first sale means building one.</li>
+    <li>The tracked phone number in Custom would run through our HighLevel account. Recorded patient calls need the HIPAA add-on, and we have not decided who pays for the number and minutes.</li>
+    <li>The check-ups in AD Signature need a free Microsoft Clarity account for the agency, with typed form fields hidden. We have not run one yet, so 3 to 6 hours for the three check-ups is an estimate.</li>
+    <li>Hosting and small changes are free while we run the client's ads.</li>
+  </ul></div>
+</section>
+</div>
+
+<script>
+const LV=[
+ ["Simple (Essential)",[
+  ["Elite Dentistry, $89 special","https://www.elitedentistryrsm.com/patient-specials/"],
+  ["Morrison Dental, $99 cleaning","https://morrisondentalgroup.com/mechanicsville/cleaning-exam-x-ray/"],
+  ["Tappan NY, $99 special","https://www.dentist-tappan.com/99-new-patient-special.html"],
+  ["Manhattan Beach, $99 special","https://www.manhattanbeachdentalsolutions.com/new-patient-special/"],
+  ["Wildflower Dental specials","https://www.wildflowerdentalaz.com/new-patient-specials/"],
+  ["Williamsburg implants (offer expired 2019)","https://smilesofwilliamsburg.lpages.co/implants-landing-page/"]]],
+ ["Custom",[
+  ["DC Dental Spa","https://dcdentalspa.com/"],
+  ["Northridge implants","https://northridge-dentist.com/implants/dental-implant/"],
+  ["Brookline implants (same framework)","https://brookline-dentist.com/implants/dental-implants/"],
+  ["MADE implant center","https://smilesbymade.mydentalconsult.com/dental-implant.html"],
+  ["Dental Minds, Chicago","https://www.dentalminds.com/"],
+  ["Grand Street Dental","https://www.grandstreetdental.com/"]]],
+ ["Video and motion (AD Signature)",[
+  ["Luca General Dentistry","https://giagia3334.github.io/luca-general-dentistry/",1],
+  ["Main Line Dental Club","https://book.mainlinedentalclub.com/",1],
+  ["Austin Lifetime Dental","https://giagia3334.github.io/austin-lifetime-lp/",1],
+  ["Dntl Bar, NYC","https://www.dntlbar.com/"],
+  ["Arbor, NYC","https://www.arbordentalnyc.com/"],
+  ["Sidekick Smiles","https://www.sidekicksmiles.com/"],
+  ["SoBo Dental Care","https://www.sobodentalcare.com/"],
+  ["Apa Aesthetic","https://apaaesthetic.com/"]]]
+];
+const lvl=document.getElementById("lvl");
+LV.forEach(([name,items])=>{
+  const b=document.createElement("div");b.className="box";
+  const h=document.createElement("h3");h.textContent=name;b.appendChild(h);
+  const ul=document.createElement("ul");
+  items.forEach(([t,u,mine])=>{const li=document.createElement("li");const a=document.createElement("a");a.href=u;a.textContent=t;li.appendChild(a);
+    if(mine){const s=document.createElement("span");s.className="mine";s.textContent=" · ours";li.appendChild(s)}ul.appendChild(li)});
+  b.appendChild(ul);lvl.appendChild(b);
+});
+const M=[
+ ["ThemeForest (template shop)","$14 to $50","Template file only. Owner does everything else"],
+ ["Leadpages, Unbounce (DIY builders)","$29/mo and up","Build it yourself. A/B testing from $99 to $149 a month"],
+ ["Framer dental template","$49, $299 with setup","Template, set up in 3 days for $299"],
+ ["Identity Dental Marketing","$200 to $600","Page as an add-on to their ad service"],
+ ["Logoworks","$249 / $349 / $449","Theme page. Tiers differ only by number of design concepts"],
+ ["Fiverr Pro agency","$250 / $500 / $1,000","Design only, then design and build, then motion. Client writes all copy"],
+ ["67 Web Design","$299","Campaign page. Analytics $299 extra, call tracking $99.99 a month"],
+ ["99designs","$349 to $1,399","Design contest. No build, no copy"],
+ ["OURS: Quick form page","$379","",1],
+ ["Landingi","$399 / $849","Custom design, client supplies text, copy +$175"],
+ ["Brand Craftors","$450","One custom page, 1 revision round"],
+ ["Best Deal Web Design","$490","Up to 6 sections, 30 days of fixes"],
+ ["Mini Web Designs","€450 / €750 / €1,200","Client's words, then headline variants, then help with copy"],
+ ["Upwork senior freelancer","$650 / $1,500 / $2,400","Design only. Build is $1,500 more"],
+ ["Apexure","from $750 / $1,000","Design, or design and build with tracking"],
+ ["OURS: Essential","$750","",1],
+ ["Media Spearhead","$800 / $1,200 / $2,000","Page and copy, then call tracking and pixels, then second version, animation and 30 days of optimisation"],
+ ["Leda","$900 / $1,500 / $5,000","7 sections, 8 sections with analytics, then unlimited with A/B testing"],
+ ["Upwork freelancer, built","$990 / $2,500","7 sections coded, then 12 sections with email integration"],
+ ["Logo Masters (dental)","$999 / $2,499 / $4,999","Template without copy, then custom with copy, then multi-page campaign"],
+ ["WebFX","$1,125 / $1,875 / $3,000","Template, template with second version, then custom. Copy and video quoted separately"],
+ ["OURS: Custom","$1,450","",1],
+ ["GetConvera","from $1,499","One long page with copy and 15 days of support"],
+ ["Chayland Design","$1,500","Custom page plus 5 follow-up emails"],
+ ["OURS: AD Signature","$1,850","",1],
+ ["SUUR","$3,500","Custom design and code, unlimited design changes before build"]
+];
+const U={
+ "ThemeForest (template shop)":"https://themeforest.net/search/dental%20landing%20page",
+ "Leadpages, Unbounce (DIY builders)":"https://unbounce.com/pricing/",
+ "Framer dental template":"https://www.framer.com/marketplace/templates/molar/",
+ "Identity Dental Marketing":"https://identitydentalmarketing.helpdocsite.com/landing-pages/why-would-i-need-a-landing-page",
+ "Logoworks":"https://logoworks.com/custom-landing-page-design/",
+ "Fiverr Pro agency":"https://www.fiverr.com/denkravets/do-landing-page-design-that-sells",
+ "67 Web Design":"https://67webdesign.com/sign-up-plans/67-web-design-ppc-plans/",
+ "99designs":"https://99designs.com/landing-page-design",
+ "Landingi":"https://landingi.com/design-service/",
+ "Brand Craftors":"https://www.brandcraftors.com/pricing",
+ "Best Deal Web Design":"https://bestdealwebdesign.com/packages/",
+ "Mini Web Designs":"https://miniwebdesigns.com/services/landing-page-design/",
+ "Upwork senior freelancer":"https://www.upwork.com/services/product/design-clean-modern-landing-page-design-figma-mobile-2030950987836638146",
+ "Apexure":"https://www.apexure.com/landing-page-design/",
+ "Media Spearhead":"https://mediaspearhead.com/landing-page-creation-pricing/",
+ "Leda":"https://clutch.co/profile/leda/web-programming-package",
+ "Upwork freelancer, built":"https://www.upwork.com/services/product/development-it-landing-page-design-website-design-from-figma-to-code-publishing-2070026085536636701",
+ "Logo Masters (dental)":"https://logomastersusa.com/landing-page/dental/",
+ "WebFX":"https://www.webfx.com/ppc/pricing/landing-page-design",
+ "GetConvera":"https://getconvera.com/",
+ "Chayland Design":"https://www.chayland.com/packages",
+ "SUUR":"https://suur.io/best/landing-page-design-services"
+};
+const mt=document.getElementById("market");
+M.forEach(([c,p,w,ours])=>{const tr=document.createElement("tr");if(ours)tr.className="ours";
+  [c,p,w].forEach((x,i)=>{const td=document.createElement("td");if(i===0&&U[c]){const a=document.createElement("a");a.href=U[c];a.target="_blank";a.rel="noopener";a.textContent=x;td.appendChild(a)}else td.textContent=x;if(i===1)td.className="num";tr.appendChild(td)});mt.appendChild(tr)});
+
+</script>
+<script>
+/* Shared section comments. Stored in a small Cloudflare worker so every viewer sees them. */
+(()=>{
+  const API="https://guru-brief-comments.gia-ananidze-98.workers.dev/api/comments?page=landing-page-pricing";
+  const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  let token=LS.get("cmt-token");
+  if(!token){token=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+String(Math.random()).slice(2))+Date.now();LS.set("cmt-token",token)}
+  let mine=new Set(JSON.parse(LS.get("cmt-mine")||"[]"));
+  const saveMine=()=>LS.set("cmt-mine",JSON.stringify([...mine]));
+  const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const when=ts=>new Date(ts).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  let all=[];
+  const boxes={};
+  document.querySelectorAll("section[id]").forEach(sec=>{
+    const id=sec.id, box=document.createElement("div");
+    box.className="cmt";
+    box.innerHTML=`<ul class="cmt-list" aria-label="Comments on this section"></ul>
+      <button type="button" class="cmt-toggle" aria-expanded="false" aria-controls="cmt-${id}">Leave a comment</button>
+      <form class="cmt-form" id="cmt-${id}" hidden>
+        <div class="cmt-row"><label for="cmt-${id}-name">Name <span>(optional)</span></label><input id="cmt-${id}-name" name="name" type="text" maxlength="80" autocomplete="name"></div>
+        <div class="cmt-row"><label for="cmt-${id}-text">Comment</label><textarea id="cmt-${id}-text" name="text" rows="3" maxlength="3000" required></textarea></div>
+        <p class="cmt-hp"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <div class="cmt-actions"><button type="submit" class="cmt-send">Post comment</button><span class="cmt-msg" role="status"></span></div>
+      </form>`;
+    sec.appendChild(box);
+    boxes[id]=box;
+    const t=box.querySelector(".cmt-toggle"), f=box.querySelector(".cmt-form"), msg=box.querySelector(".cmt-msg");
+    f.elements.name.value=LS.get("cmt-name")||"";
+    t.addEventListener("click",()=>{const open=f.hidden;f.hidden=!open;t.setAttribute("aria-expanded",String(open));if(open)f.elements.text.focus()});
+    f.addEventListener("submit",async e=>{
+      e.preventDefault();
+      const text=f.elements.text.value.trim(), name=f.elements.name.value.trim();
+      if(!text){msg.className="cmt-msg err";msg.textContent="Write a comment first.";return}
+      const btn=f.querySelector(".cmt-send");btn.disabled=true;msg.className="cmt-msg";msg.textContent="Posting...";
+      try{
+        const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({section:id,name,text,token,website:f.elements.website.value})});
+        const d=await r.json(); if(!r.ok||!d.comment) throw new Error(d.error||r.status);
+        LS.set("cmt-name",name); document.querySelectorAll(".cmt-form input[name=name]").forEach(i=>{if(!i.value)i.value=name});
+        mine.add(d.comment.id);saveMine();all.push(d.comment);render();
+        f.elements.text.value="";msg.textContent="Posted. Everyone with the link can see it.";
+      }catch(err){msg.className="cmt-msg err";msg.textContent="Could not post. Please try again."}
+      btn.disabled=false;
+    });
+    box.querySelector(".cmt-list").addEventListener("click",async e=>{
+      const b=e.target.closest(".cmt-del"); if(!b||!confirm("Delete this comment?")) return;
+      b.disabled=true;
+      try{
+        const r=await fetch(API+"&id="+encodeURIComponent(b.dataset.id)+"&token="+encodeURIComponent(token),{method:"DELETE"});
+        if(!r.ok) throw 0;
+        all=all.filter(c=>c.id!==b.dataset.id);mine.delete(b.dataset.id);saveMine();render();
+      }catch(err){b.disabled=false;alert("Could not delete. Please try again.")}
+    });
+  });
+  function render(){
+    for(const id in boxes){
+      const rows=all.filter(c=>c.section===id);
+      boxes[id].querySelector(".cmt-list").innerHTML=rows.map(c=>`<li class="cmt-item"><div class="cmt-meta"><b>${E(c.name||"No name")}</b><span>${when(c.ts)}</span>${mine.has(c.id)?`<button type="button" class="cmt-del" data-id="${c.id}">Delete</button>`:""}</div><div class="cmt-text">${E(c.text)}</div></li>`).join("");
+      const t=boxes[id].querySelector(".cmt-toggle");
+      t.innerHTML="Leave a comment"+(rows.length?` <span class="cmt-count">${rows.length}</span>`:"");
+      const a=document.querySelector(`.rail a[href="#${id}"]`);
+      if(a){const old=a.querySelector(".cn");if(old)old.remove();if(rows.length){const n=document.createElement("span");n.className="cn";n.textContent=rows.length;n.title=rows.length+" comment"+(rows.length>1?"s":"");a.appendChild(n)}}
+    }
+  }
+  async function load(){try{const r=await fetch(API);const d=await r.json();if(Array.isArray(d.comments)){all=d.comments;render()}}catch(e){}}
+  load();
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+})();
+</script>
+
+</body>
+</html>
